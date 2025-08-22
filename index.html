@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Readify • Online Book Shop</title>
+    <style>
+        :root {
+            --bg: #0b1020;
+            --bg-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1600&auto=format&fit=crop');
+            --card: #111730;
+            --muted: #a6b0cf;
+            --text: #e6ecff;
+            --accent: #6aa8ff;
+            --accent-2: #50e3c2;
+            --danger: #ff6b6b;
+            --shadow: 0 10px 25px rgba(0, 0, 0, .35);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+            background:
+                linear-gradient(rgba(11, 16, 32, .72), rgba(11, 16, 32, .82)),
+                radial-gradient(1200px 800px at 10% -10%, #14204a 0%, transparent 60%),
+                radial-gradient(800px 600px at 100% 0%, #1a2e66 0%, transparent 50%),
+                var(--bg-image),
+                var(--bg);
+            background-attachment: fixed, fixed, fixed, fixed, fixed;
+            background-size: cover, auto, auto, cover, auto;
+            background-position: center, 10% -10%, 100% 0%, center, center;
+            color: var(--text);
+        }
+
+        /* Topbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: saturate(1.2) blur(12px);
+            background: rgba(11, 16, 32, .6);
+            border-bottom: 1px solid rgba(166, 176, 207, .15);
+        }
+
+        .topbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 14px 16px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: .3px
+        }
+
+        .brand .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: grid;
+            place-items: center;
+            color: #00112b;
+            font-weight: 900;
+            box-shadow: var(--shadow)
+        }
+
+        .brand span {
+            font-size: 18px
+        }
+
+        .spacer {
+            flex: 1
+        }
+
+        /* Inputs */
+        .input,
+        select {
+            background: rgba(17, 23, 48, .75);
+            border: 1px solid rgba(166, 176, 207, .2);
+            color: var(--text);
+            padding: 10px 12px;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        .input::placeholder {
+            color: #93a0c7
+        }
+
+        .input:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(106, 168, 255, .15)
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 200px
+        }
+
+        .search-wrap .input {
+            width: 100%;
+            padding-left: 36px
+        }
+
+        .search-wrap .icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: .7
+        }
+
+        .btn {
+            cursor: pointer;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-weight: 600;
+            color: #06122d;
+            background: var(--accent);
+            box-shadow: var(--shadow)
+        }
+
+        .btn:hover {
+            filter: brightness(1.05)
+        }
+
+        .btn.secondary {
+            background: #1f2b55;
+            color: var(--text);
+            border: 1px solid rgba(166, 176, 207, .2)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(166, 176, 207, .2)
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .badge {
+            display: inline-flex;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            background: var(--accent-2);
+            color: #00112b;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 0 7px
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1100px;
+            margin: 26px auto 6px;
+            padding: 0 16px
+        }
+
+        .hero .panel {
+            background: linear-gradient(135deg, rgba(106, 168, 255, .25), rgba(80, 227, 194, .1));
+            border: 1px solid rgba(166, 176, 207, .2);
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            padding: 18px
+        }
+
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: 28px
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        /* Controls */
+        .controls {
+            max-width: 1100px;
+            margin: 14px auto 0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 0 16px
+        }
+
+        .controls select {
+            height: 40px
+        }
+
+        /* Grid */
+        .grid {
+            max-width: 1100px;
+            margin: 14px auto 50px;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 14px
+        }
+
+        .card {
+            grid-column: span 12;
+            background: linear-gradient(180deg, #0f1530, #0b1229);
+            border: 1px solid rgba(166, 176, 207, .15);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column
+        }
+
+        .cover {
+            aspect-ratio: 4/5;
+            background: #0b1229;
+            overflow: hidden
+        }
+
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .35s ease
+        }
+
+        .card:hover .cover img {
+            transform: scale(1.05)
+        }
+
+        .card-body {
+            padding: 14px;
+            display: grid;
+            gap: 8px
+        }
+
+        .title {
+            font-weight: 700;
+            line-height: 1.25
+        }
+
+        .author {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .price {
+            margin-left: auto;
+            font-weight: 800;
+            color: var(--accent-2)
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px
+        }
+
+        /* Rating */
+        .stars {
+            --value: 0;
+            --size: 16px;
+            position: relative;
+            display: inline-block;
+            width: calc(var(--size) * 5);
+            height: var(--size);
+        }
+
+        .stars::before {
+            content: "★★★★★";
+            letter-spacing: 3px;
+            font-size: var(--size);
+            background: linear-gradient(90deg, #ffd977 calc(var(--value) * 20%), rgba(255, 255, 255, .15) 0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        /* Drawer Cart */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, .6);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s ease
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .drawer {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 380px;
+            max-width: 100%;
+            background: #0a122a;
+            border-left: 1px solid rgba(166, 176, 207, .2);
+            box-shadow: var(--shadow);
+            transform: translateX(100%);
+            transition: transform .25s ease;
+            display: flex;
+            flex-direction: column;
+            z-index: 30
+        }
+
+        .drawer.open {
+            transform: translateX(0)
+        }
+
+        .drawer header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid rgba(166, 176, 207, .15)
+        }
+
+        .drawer h2 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .drawer .content {
+            padding: 12px 16px;
+            overflow: auto;
+            flex: 1
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid rgba(166, 176, 207, .12);
+            border-radius: 12px;
+            background: #0f1736;
+            margin-bottom: 10px
+        }
+
+        .cart-item img {
+            width: 56px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        .cart-title {
+            font-weight: 700
+        }
+
+        .qty {
+            display: inline-flex;
+            border: 1px solid rgba(166, 176, 207, .2);
+            border-radius: 999px;
+            overflow: hidden
+        }
+
+        .qty button {
+            background: #0a1330;
+            color: var(--text);
+            border: 0;
+            padding: 6px 10px
+        }
+
+        .qty span {
+            display: inline-grid;
+            place-items: center;
+            min-width: 28px
+        }
+
+        .line-price {
+            font-weight: 800;
+            color: var(--accent-2)
+        }
+
+        .drawer footer {
+            border-top: 1px solid rgba(166, 176, 207, .15);
+            padding: 12px 16px;
+            display: grid;
+            gap: 10px
+        }
+
+        .sum {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 6px;
+            color: var(--muted)
+        }
+
+        .grand {
+            font-weight: 900;
+            color: var(--text)
+        }
+
+        /* Toast */
+        .toast-wrap {
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            display: grid;
+            gap: 8px;
+            z-index: 40
+        }
+
+        .toast {
+            background: #0e1736;
+            border: 1px solid rgba(166, 176, 207, .2);
+            padding: 10px 12px;
+            border-radius: 12px;
+            box-shadow: var(--shadow)
+        }
+
+        /* Empty state */
+        .empty {
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--muted);
+            padding: 26px
+        }
+
+        /* Responsive */
+        @media (min-width:560px) {
+            .card {
+                grid-column: span 6
+            }
+        }
+
+        @media (min-width:820px) {
+            .card {
+                grid-column: span 4
+            }
+        }
+
+        /* Modal (Book Details) */
+        body.modal-open {
+            overflow: hidden
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: rgba(2, 6, 23, .6);
+            backdrop-filter: blur(2px);
+            z-index: 50
+        }
+
+        .modal.show {
+            display: grid
+        }
+
+        .modal .sheet {
+            width: min(880px, 94vw);
+            background: #0a122a;
+            border: 1px solid rgba(166, 176, 207, .2);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr
+        }
+
+        @media (max-width:820px) {
+            .modal .sheet {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .modal header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(166, 176, 207, .15)
+        }
+
+        .modal .body {
+            display: grid;
+            gap: 10px;
+            padding: 14px
+        }
+
+        .modal .cover {
+            aspect-ratio: 4/5;
+            background: #0b1229
+        }
+
+        .modal .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .modal .desc {
+            color: var(--muted)
+        }
+
+        /* Dynamic category backgrounds */
+        body[data-cat="all"] {
+            --bg-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="classics"] {
+            --bg-image: url('https://images.unsplash.com/photo-1457694587812-e8bf29a43845?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="sci-fi"] {
+            --bg-image: url('https://images.unsplash.com/photo-1462332420958-a05d1e002413?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="technology"] {
+            --bg-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="self-help"] {
+            --bg-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="business"] {
+            --bg-image: url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="psychology"] {
+            --bg-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        body[data-cat="memoir"] {
+            --bg-image: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1600&auto=format&fit=crop');
+        }
+
+        /* Chatbot */
+        .chat-launcher {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 60;
+            border: 1px solid rgba(166, 176, 207, .2);
+            background: #0e1736;
+            color: var(--text);
+            border-radius: 999px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow);
+            cursor: pointer
+        }
+
+        .chatbot {
+            position: fixed;
+            right: 18px;
+            bottom: 80px;
+            width: 360px;
+            max-width: 95vw;
+            z-index: 60;
+            display: none;
+            grid-template-rows: auto 1fr auto;
+            background: #0a122a;
+            border: 1px solid rgba(166, 176, 207, .2);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .chatbot.show {
+            display: grid
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(166, 176, 207, .15);
+            background: #0e1736
+        }
+
+        .chat-body {
+            padding: 10px 12px;
+            overflow: auto;
+            max-height: 60vh;
+            display: grid;
+            gap: 8px;
+            background: #0a122a
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px;
+            border-top: 1px solid rgba(166, 176, 207, .15);
+            background: #0e1736
+        }
+
+        .msg {
+            padding: 8px 10px;
+            border-radius: 12px;
+            max-width: 85%
+        }
+
+        .msg.user {
+            margin-left: auto;
+            background: #1f2b55
+        }
+
+        .msg.bot {
+            background: #0f1736;
+            border: 1px solid rgba(166, 176, 207, .2)
+        }
+
+        .msg .actions {
+            margin-top: 6px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top bar -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="brand" aria-label="Readify home">
+                <div class="logo" aria-hidden="true">R</div>
+                <span>Readify</span>
+            </div>
+
+            <div class="search-wrap" role="search">
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M21 21l-4.35-4.35" stroke="#a6b0cf" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="11" cy="11" r="7" stroke="#a6b0cf" stroke-width="2" />
+                </svg>
+                <input id="search" class="input" placeholder="Search by title or author…" aria-label="Search books" />
+            </div>
+
+            <select id="category" aria-label="Filter by category">
+                <option value="all">All categories</option>
+            </select>
+
+            <select id="sort" aria-label="Sort books">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="title-asc">Title: A → Z</option>
+                <option value="rating-desc">Top rated</option>
+            </select>
+
+            <div class="spacer"></div>
+
+            <button id="open-cart" class="btn cart-btn" aria-haspopup="dialog" aria-controls="cart"
+                aria-expanded="false">
+                🛒 Cart <span id="cart-count" class="badge">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Intro">
+        <div class="panel">
+            <h1>Find your next favorite book</h1>
+            <p>Explore our curated selection of books across various genres. Whether you're into classics, sci-fi,
+                technology, or self-help, we've got something for every reader.</p>
+        </div>
+    </section>
+
+    <!-- Controls (mobile helper) -->
+    <div class="controls" aria-label="Filters"></div>
+
+    <!-- Books grid -->
+    <section id="grid" class="grid" aria-live="polite" aria-busy="false"></section>
+
+    <!-- Cart Drawer -->
+    <div id="overlay" class="overlay" tabindex="-1" aria-hidden="true"></div>
+    <aside id="cart" class="drawer" role="dialog" aria-labelledby="cart-title" aria-modal="true">
+        <header>
+            <h2 id="cart-title">Your Cart</h2>
+            <button id="close-cart" class="btn ghost" aria-label="Close cart">✕</button>
+        </header>
+        <div class="content" id="cart-content">
+            <div class="empty" id="empty-cart">Your cart is empty. Add a book to begin 📚</div>
+            <div id="cart-list" hidden></div>
+        </div>
+        <footer>
+            <div class="sum"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+            <div class="sum"><span>Tax (est.)</span><span id="tax">$0.00</span></div>
+            <div class="sum grand"><span>Total</span><span id="grand">$0.00</span></div>
+            <button class="btn" id="checkout">Proceed to checkout</button>
+            <button class="btn secondary" id="clear-cart">Clear cart</button>
+        </footer>
+    </aside>
+
+    <!-- Toasts -->
+    <div class="toast-wrap" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Book Details Modal -->
+    <div id="details" class="modal" role="dialog" aria-modal="true" aria-labelledby="details-title">
+        <div class="sheet">
+            <div class="cover"><img id="details-img" alt="" /></div>
+            <div class="body">
+                <header>
+                    <h3 id="details-title" style="margin:0"></h3>
+                    <button id="details-close" class="btn ghost" aria-label="Close details">✕</button>
+                </header>
+                <div class="author" id="details-author"></div>
+                <div class="meta">
+                    <div class="stars" id="details-stars"></div>
+                    <span class="category" id="details-cat"></span>
+                    <span class="price" id="details-price"></span>
+                </div>
+                <p class="desc" id="details-desc"></p>
+                <div class="actions">
+                    <button class="btn" id="details-add">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chat-launcher" id="chat-open" aria-label="Open chat">💬</button>
+    <div class="chatbot" id="chatbot" role="dialog" aria-modal="true" aria-label="Chat with Readify Assistant">
+        <div class="chat-header">
+            <strong>Readify Assistant</strong>
+            <div class="spacer"></div>
+            <button class="btn ghost" id="chat-close" aria-label="Close chat">✕</button>
+        </div>
+        <div class="chat-body" id="chat-body" aria-live="polite"></div>
+        <div class="chat-input">
+            <input id="chat-input" class="input" placeholder="Ask about books, shipping, returns…"
+                aria-label="Type your message" />
+            <button class="btn" id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <template id="card-tpl">
+        <article class="card">
+            <div class="cover"><img alt="" /></div>
+            <div class="card-body">
+                <div class="title"></div>
+                <div class="author"></div>
+                <div class="meta">
+                    <div class="stars" title="Rating"></div>
+                    <span class="category"></span>
+                    <span class="price"></span>
+                </div>
+                <div class="actions">
+                    <button class="btn add">Add to cart</button>
+                    <button class="btn secondary details">Details</button>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <template id="cart-item-tpl">
+        <div class="cart-item">
+            <img alt="" />
+            <div>
+                <div class="cart-title"></div>
+                <div class="author" style="margin-top:2px"></div>
+                <div class="qty" style="margin-top:8px">
+                    <button class="dec" aria-label="Decrease quantity">−</button>
+                    <span class="count" aria-live="polite">1</span>
+                    <button class="inc" aria-label="Increase quantity">＋</button>
+                </div>
+            </div>
+            <div>
+                <div class="line-price">$0.00</div>
+                <button class="btn ghost remove" style="margin-top:8px">Remove</button>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        // --- Data ---------------------------------------------------------------
+        const books = [
+            { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 12.99, category: "Classics", rating: 4.5, cover: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&auto=format&fit=crop", desc: "A Jazz Age tragedy of love and ambition set against the glittering decadence of 1920s America." },
+            { id: 2, title: "To Kill a Mockingbird", author: "Harper Lee", price: 14.49, category: "Classics", rating: 4.8, cover: "https://images.unsplash.com/photo-1528208079124-63187753e077?q=80&w=800&auto=format&fit=crop", desc: "A timeless story of justice and empathy in a small Southern town, seen through a child’s eyes." },
+            { id: 3, title: "1984", author: "George Orwell", price: 10.99, category: "Sci-Fi", rating: 4.7, cover: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=800&auto=format&fit=crop", desc: "Orwell’s dystopia where Big Brother watches all—an urgent warning about surveillance and truth." },
+            { id: 4, title: "Clean Code", author: "Robert C. Martin", price: 32.00, category: "Technology", rating: 4.6, cover: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop", desc: "Practical principles, patterns, and practices for writing readable, maintainable software." },
+            { id: 5, title: "Atomic Habits", author: "James Clear", price: 18.99, category: "Self-Help", rating: 4.9, cover: "https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=800&auto=format&fit=crop", desc: "Tiny changes, remarkable results—how to build good habits and break bad ones." },
+            { id: 6, title: "The Pragmatic Programmer", author: "Andrew Hunt, David Thomas", price: 29.50, category: "Technology", rating: 4.7, cover: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=800&auto=format&fit=crop", desc: "Timeless tips for thinking and working like a practical, adaptable software craftsman." },
+            { id: 7, title: "Dune", author: "Frank Herbert", price: 16.75, category: "Sci-Fi", rating: 4.6, cover: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop", desc: "Epic science fiction of politics, prophecy, and ecology on the desert planet Arrakis." },
+            { id: 8, title: "The Lean Startup", author: "Eric Ries", price: 21.00, category: "Business", rating: 4.4, cover: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800&auto=format&fit=crop", desc: "Build-measure-learn: a method to create products people actually want, faster." },
+            { id: 9, title: "Thinking, Fast and Slow", author: "Daniel Kahneman", price: 17.25, category: "Psychology", rating: 4.3, cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800&auto=format&fit=crop", desc: "Two systems drive how we think—fast intuition and slow reasoning—with biases along the way." },
+            { id: 10, title: "Educated", author: "Tara Westover", price: 15.99, category: "Memoir", rating: 4.5, cover: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop", desc: "A memoir of self-invention, from survivalist upbringing to the pursuit of education." }
+        ];
+
+        // --- State --------------------------------------------------------------
+        const state = {
+            query: "",
+            category: "all",
+            sort: "featured",
+            cart: loadCart()
+        };
+
+        // --- Elements -----------------------------------------------------------
+        const grid = document.getElementById('grid');
+        const searchEl = document.getElementById('search');
+        const categoryEl = document.getElementById('category');
+        const sortEl = document.getElementById('sort');
+        const cartBtn = document.getElementById('open-cart');
+        const cartDrawer = document.getElementById('cart');
+        const closeCartBtn = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const cartCount = document.getElementById('cart-count');
+        const cartListWrap = document.getElementById('cart-list');
+        const emptyCart = document.getElementById('empty-cart');
+        const subtotalEl = document.getElementById('subtotal');
+        const taxEl = document.getElementById('tax');
+        const grandEl = document.getElementById('grand');
+        const clearCartBtn = document.getElementById('clear-cart');
+        const checkoutBtn = document.getElementById('checkout');
+        const toasts = document.getElementById('toasts');
+
+        // Details modal elements
+        const details = document.getElementById('details');
+        const detailsImg = document.getElementById('details-img');
+        const detailsTitle = document.getElementById('details-title');
+        const detailsAuthor = document.getElementById('details-author');
+        const detailsStars = document.getElementById('details-stars');
+        const detailsCat = document.getElementById('details-cat');
+        const detailsPrice = document.getElementById('details-price');
+        const detailsDesc = document.getElementById('details-desc');
+        const detailsAdd = document.getElementById('details-add');
+        const detailsClose = document.getElementById('details-close');
+        let detailsCurrentId = null;
+
+        // --- Init ---------------------------------------------------------------
+        initCategories();
+        render();
+        updateCartUI();
+        updateBackground();
+
+        // --- Events -------------------------------------------------------------
+        searchEl.addEventListener('input', debounce(e => { state.query = e.target.value.trim(); render(); }, 200));
+        categoryEl.addEventListener('change', e => { state.category = e.target.value; render(); updateBackground(); });
+        sortEl.addEventListener('change', e => { state.sort = e.target.value; render(); });
+
+        cartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        overlay.addEventListener('click', closeCart);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if (cartDrawer.classList.contains('open')) closeCart();
+                if (details.classList.contains('show')) hideDetails();
+            }
+        });
+
+        clearCartBtn.addEventListener('click', () => { state.cart = {}; saveCart(); updateCartUI(); toast('Cart cleared'); });
+        checkoutBtn.addEventListener('click', () => { toast('Checkout is a front‑end demo 💳'); });
+
+        // Delegate cart actions
+        cartListWrap.addEventListener('click', (e) => {
+            const row = e.target.closest('[data-id]'); if (!row) return;
+            const id = row.getAttribute('data-id');
+            if (e.target.classList.contains('inc')) changeQty(id, +1);
+            if (e.target.classList.contains('dec')) changeQty(id, -1);
+            if (e.target.classList.contains('remove')) removeFromCart(id);
+        });
+
+        // Details modal events
+        detailsAdd.addEventListener('click', () => { if (detailsCurrentId != null) { addToCart(detailsCurrentId); } });
+        detailsClose.addEventListener('click', hideDetails);
+        details.addEventListener('click', (e) => { if (e.target === details) hideDetails(); });
+
+        function hideDetails() {
+            details.classList.remove('show');
+            document.body.classList.remove('modal-open');
+            detailsCurrentId = null;
+        }
+
+        // --- Functions: Render --------------------------------------------------
+        function render() {
+            grid.setAttribute('aria-busy', 'true');
+            grid.innerHTML = '';
+            const list = applySort(applyFilter(books));
+
+            if (list.length === 0) {
+                const div = document.createElement('div');
+                div.className = 'empty';
+                div.style.gridColumn = '1 / -1';
+                div.textContent = 'No books match your filters.';
+                grid.appendChild(div);
+                grid.setAttribute('aria-busy', 'false');
+                return;
+            }
+
+            const tpl = document.getElementById('card-tpl');
+            list.forEach(b => {
+                const node = tpl.content.cloneNode(true);
+                const card = node.querySelector('.card');
+                card.querySelector('img').src = b.cover;
+                card.querySelector('img').alt = `${b.title} cover`;
+                card.querySelector('.title').textContent = b.title;
+                card.querySelector('.author').textContent = b.author;
+                card.querySelector('.category').textContent = b.category;
+                card.querySelector('.price').textContent = format(b.price);
+                card.querySelector('.stars').style.setProperty('--value', b.rating);
+                card.querySelector('.add').addEventListener('click', () => addToCart(b.id));
+                card.querySelector('.details').addEventListener('click', () => showDetails(b));
+                grid.appendChild(node);
+            });
+            grid.setAttribute('aria-busy', 'false');
+        }
+
+        function applyFilter(items) {
+            const q = state.query.toLowerCase();
+            return items.filter(b => {
+                const matchQuery = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+                const matchCat = state.category === 'all' || b.category === state.category;
+                return matchQuery && matchCat;
+            });
+        }
+
+        function applySort(items) {
+            const list = [...items];
+            switch (state.sort) {
+                case 'price-asc': list.sort((a, b) => a.price - b.price); break;
+                case 'price-desc': list.sort((a, b) => b.price - a.price); break;
+                case 'title-asc': list.sort((a, b) => a.title.localeCompare(b.title)); break;
+                case 'rating-desc': list.sort((a, b) => b.rating - a.rating); break;
+                default: list.sort((a, b) => b.rating - a.rating); // featured ~ top rated
+            }
+            return list;
+        }
+
+        function initCategories() {
+            const cats = Array.from(new Set(books.map(b => b.category))).sort();
+            for (const c of cats) {
+                const opt = document.createElement('option');
+                opt.value = c; opt.textContent = c; categoryEl.appendChild(opt);
+            }
+        }
+
+        function showDetails(book) {
+            detailsImg.src = book.cover;
+            detailsImg.alt = `${book.title} cover`;
+            detailsTitle.textContent = book.title;
+            detailsAuthor.textContent = book.author;
+            detailsStars.style.setProperty('--value', book.rating);
+            detailsCat.textContent = book.category;
+            detailsPrice.textContent = format(book.price);
+            detailsDesc.textContent = book.desc || 'No description available.';
+            details.classList.add('show');
+            document.body.classList.add('modal-open');
+            detailsCurrentId = book.id;
+            setTimeout(() => detailsClose.focus(), 0);
+        }
+
+        // --- Cart ---------------------------------------------------------------
+        function addToCart(id) {
+            const key = String(id);
+            const b = books.find(x => x.id === id); if (!b) return;
+            state.cart[key] = state.cart[key] || { qty: 0, book: b };
+            state.cart[key].qty++;
+            saveCart();
+            updateCartUI();
+            toast(`Added “${b.title}” to cart`);
+        }
+
+        function changeQty(id, delta) {
+            const item = state.cart[id]; if (!item) return;
+            item.qty = Math.max(1, item.qty + delta);
+            saveCart(); updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            const item = state.cart[id]; if (!item) return;
+            const title = item.book.title;
+            delete state.cart[id];
+            saveCart(); updateCartUI();
+            toast(`Removed “${title}”`);
+        }
+
+        function updateCartUI() {
+            const entries = Object.values(state.cart);
+            const count = entries.reduce((s, x) => s + x.qty, 0);
+            cartCount.textContent = count;
+
+            if (entries.length === 0) {
+                emptyCart.hidden = false; cartListWrap.hidden = true; cartListWrap.innerHTML = '';
+                subtotalEl.textContent = format(0); taxEl.textContent = format(0); grandEl.textContent = format(0);
+                return;
+            }
+
+            emptyCart.hidden = true; cartListWrap.hidden = false; cartListWrap.innerHTML = '';
+            const tpl = document.getElementById('cart-item-tpl');
+            let subtotal = 0;
+            for (const { book, qty } of entries) {
+                subtotal += book.price * qty;
+                const node = tpl.content.cloneNode(true);
+                const row = node.querySelector('.cart-item');
+                row.setAttribute('data-id', String(book.id));
+                row.querySelector('img').src = book.cover;
+                row.querySelector('img').alt = `${book.title} cover`;
+                row.querySelector('.cart-title').textContent = book.title;
+                row.querySelector('.author').textContent = book.author;
+                row.querySelector('.count').textContent = qty;
+                row.querySelector('.line-price').textContent = format(book.price * qty);
+                cartListWrap.appendChild(node);
+            }
+            const tax = subtotal * 0.09975; // QC-ish estimate
+            const grand = subtotal + tax;
+            subtotalEl.textContent = format(subtotal);
+            taxEl.textContent = format(tax);
+            grandEl.textContent = format(grand);
+        }
+
+        function openCart() {
+            cartDrawer.classList.add('open');
+            overlay.classList.add('show');
+            cartBtn.setAttribute('aria-expanded', 'true');
+            // focus management
+            setTimeout(() => { document.getElementById('close-cart').focus(); }, 0);
+        }
+        function closeCart() {
+            cartDrawer.classList.remove('open');
+            overlay.classList.remove('show');
+            cartBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        // --- Storage ------------------------------------------------------------
+        function saveCart() { localStorage.setItem('obs_cart', JSON.stringify(state.cart)); }
+        function loadCart() { try { return JSON.parse(localStorage.getItem('obs_cart') || '{}'); } catch { return {}; } }
+
+        // --- Utils --------------------------------------------------------------
+        function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+        function format(n) { return n.toLocaleString(undefined, { style: 'currency', currency: 'USD' }); }
+        function toast(msg) {
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.textContent = msg;
+            toasts.appendChild(el);
+            setTimeout(() => { el.style.opacity = .9; }, 10);
+            setTimeout(() => { el.style.opacity = 0; el.style.transform = 'translateY(6px)'; }, 1800);
+            setTimeout(() => { el.remove(); }, 2200);
+        }
+        // Background updater for homepage & categories
+        function slugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
+        function updateBackground() {
+            const key = state.category === 'all' ? 'all' : slugify(state.category);
+            document.body.setAttribute('data-cat', key);
+        }
+    </script>
+    <script>
+        // --- Chatbot ------------------------------------------------------------
+        const chatOpenBtn = document.getElementById('chat-open');
+        const chatCloseBtn = document.getElementById('chat-close');
+        const chatBox = document.getElementById('chatbot');
+        const chatBodyEl = document.getElementById('chat-body');
+        const chatInputEl = document.getElementById('chat-input');
+        const chatSendBtn = document.getElementById('chat-send');
+
+        chatOpenBtn.addEventListener('click', openChat);
+        chatCloseBtn.addEventListener('click', closeChat);
+        chatSendBtn.addEventListener('click', onSend);
+        chatInputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') onSend(); });
+
+        chatBodyEl.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-id][data-action]');
+            if (!btn) return;
+            const id = Number(btn.getAttribute('data-id'));
+            const action = btn.getAttribute('data-action');
+            if (action === 'details') { const b = books.find(function (x) { return x.id === id; }); if (b) showDetails(b); }
+            if (action === 'add') { addToCart(id); }
+        });
+
+        function openChat() {
+            chatBox.classList.add('show');
+            chatOpenBtn.hidden = true;
+            greetIfEmpty();
+            setTimeout(function () { chatInputEl.focus(); }, 100);
+        }
+        function closeChat() { chatBox.classList.remove('show'); chatOpenBtn.hidden = false; }
+
+        function onSend() {
+            const text = chatInputEl.value.trim();
+            if (!text) return;
+            addMsg('user', escapeHTML(text));
+            chatInputEl.value = '';
+            setTimeout(function () { respond(text); }, 150);
+        }
+
+        function addMsg(who, html) {
+            const div = document.createElement('div');
+            div.className = 'msg ' + who;
+            div.innerHTML = html;
+            chatBodyEl.appendChild(div);
+            chatBodyEl.scrollTop = chatBodyEl.scrollHeight;
+        }
+
+        function greetIfEmpty() {
+            if (chatBodyEl.children.length === 0) {
+                addMsg('bot', 'Hi! I can help you search books (try: <em>search clean code</em>), or ask about <em>shipping</em> and <em>returns</em>.');
+            }
+        }
+
+        function respond(text) {
+            const t = text.toLowerCase();
+
+            if (t.startsWith('hi') || t.startsWith('hello') || t.startsWith('hey')) {
+                addMsg('bot', 'Hello! How can I help you today?');
+                return;
+            }
+            if (t.includes('help') || t.includes('commands') || t.includes('what can you do')) {
+                addMsg('bot', 'Try: <em>search dune</em>, <em>find technology books</em>, or ask about <em>shipping</em>/<em>returns</em>.');
+                return;
+            }
+            if (t.includes('shipping') || t.includes('deliver') || t.includes('delivery') || t.includes('ship')) {
+                addMsg('bot', 'We offer standard shipping (3–5 business days) and express (1–2). Free standard shipping over $35. (Demo info)');
+                return;
+            }
+            if (t.includes('return') || t.includes('refund') || t.includes('exchange')) {
+                addMsg('bot', '30-day returns in original condition. E-books are non-refundable after download. (Demo info)');
+                return;
+            }
+
+            const catList = Array.from(new Set(books.map(function (b) { return b.category.toLowerCase(); })));
+            const maybeCat = catList.find(function (c) { return t.indexOf(c) !== -1; });
+
+            let term = t;
+            ['search ', 'find ', 'show '].forEach(function (prefix) {
+                if (term.startsWith(prefix)) term = term.slice(prefix.length);
+            });
+            if (term.startsWith('books about ')) term = term.slice('books about '.length);
+
+            const results = books.filter(function (b) {
+                const hay = (b.title + ' ' + b.author + ' ' + b.category + ' ' + (b.desc || '')).toLowerCase();
+                const inText = !term || hay.indexOf(term) !== -1;
+                const inCat = !maybeCat || b.category.toLowerCase() === maybeCat;
+                return inText && inCat;
+            });
+
+            if (results.length === 0) {
+                addMsg('bot', 'No matches. Try another term (e.g., <em>habits</em>, <em>orwell</em>) or a category.');
+                return;
+            }
+
+            const parts = results.slice(0, 3).map(function (b) {
+                return '<div><strong>' + escapeHTML(b.title) + '</strong> — ' + escapeHTML(b.author) + '<br>' +
+                    '<div class="actions">' +
+                    '<button class="btn secondary" data-action="details" data-id="' + b.id + '">Details</button>' +
+                    '<button class="btn" data-action="add" data-id="' + b.id + '">Add to cart</button>' +
+                    '</div>' +
+                    '</div>';
+            });
+            addMsg('bot', parts.join('<hr style="border:none;height:1px;background:rgba(166,176,207,.2);margin:8px 0">'));
+        }
+
+        function escapeHTML(s) {
+            return s
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+    </script>
+</body>
+
+</html>
